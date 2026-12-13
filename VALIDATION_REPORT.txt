@@ -1,0 +1,7 @@
+VALIDATION REPORT
+=================
+- PHP syntax: checked for all PHP files after the bonus changes (php -l).
+- JavaScript syntax: checked for all files in js/ with node --check.
+- Automated unit tests: 92 test methods; all 92 pass (php tests/run.php, SQLite). Fixed: ChatbotService again accepts pluggable ChatRule strategies (tried first, Naive Bayes is the fallback) and ignores stopwords so unrelated questions return the safe fallback.
+- Previous project validation (before bonus changes): the supplied project report recorded 89 passing tests and a successful headless browser smoke test. Those prior results do not validate the newly added features.
+- Live MySQL/XAMPP deployment and HTTPS certificate configuration were not run here. Follow DEPLOYMENT.md and verify in the target environment.
