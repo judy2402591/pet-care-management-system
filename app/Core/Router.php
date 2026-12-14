@@ -1,21 +1,19 @@
 <?php
 declare(strict_types=1);
-
 namespace PetCare\Core;
-
 use Closure;
 use PetCare\Core\Exceptions\AuthenticationException;
 use PetCare\Core\Exceptions\AuthorizationException;
 use PetCare\Core\Exceptions\HttpException;
 use Throwable;
-
 final class Router
 {
-    public const PUBLIC = 'public';   
-    public const AUTH = 'auth';      
-    public const ADMIN = 'admin'; 
-    /** @var array<string,array{controller:string,method:string,access:string,verb:string}> */
+    public const PUBLIC = 'public';
+    public const AUTH = 'auth';
+    public const ADMIN = 'admin';
+
     private array $routes = [];
+
     public function add(string $action, string $controller, string $method, string $access, string $verb): self
     {
         $this->routes[$action] = compact('controller', 'method', 'access', 'verb');
@@ -25,8 +23,6 @@ final class Router
     {
         return isset($this->routes[$action]);
     }
-
-    /** @param Closure(string):Controller $controllers resolves a controller class to an instance */
     public function dispatch(Request $request, Session $session, Closure $controllers): Response
     {
         try {
@@ -37,7 +33,6 @@ final class Router
             if ($request->method() !== $route['verb']) {
                 return Response::error('Method not allowed.', 405);
             }
-
             $user = $session->user();
             if ($route['access'] !== self::PUBLIC) {
                 if ($user === null) {
@@ -50,7 +45,6 @@ final class Router
                     return Response::error('Security token expired. Refresh the page and try again.', 419);
                 }
             }
-
             $controller = $controllers($route['controller']);
             return $controller->{$route['method']}($request, $user);
         } catch (HttpException $e) {
