@@ -11,19 +11,16 @@ use Throwable;
 
 final class Router
 {
-    public const PUBLIC = 'public';   // anyone
-    public const AUTH = 'auth';       // any signed-in user
-    public const ADMIN = 'admin';     // administrators only
-
+    public const PUBLIC = 'public';   
+    public const AUTH = 'auth';      
+    public const ADMIN = 'admin'; 
     /** @var array<string,array{controller:string,method:string,access:string,verb:string}> */
     private array $routes = [];
-
     public function add(string $action, string $controller, string $method, string $access, string $verb): self
     {
         $this->routes[$action] = compact('controller', 'method', 'access', 'verb');
         return $this;
     }
-
     public function has(string $action): bool
     {
         return isset($this->routes[$action]);

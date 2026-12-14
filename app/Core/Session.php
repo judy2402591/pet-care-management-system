@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace PetCare\Core;
 
 use PetCare\Models\User;
+
 final class Session
 {
-     @param array<string,mixed> $store
     public function __construct(private array &$store)
     {
     }
@@ -16,6 +16,7 @@ final class Session
         $data = $this->store['user'] ?? null;
         return is_array($data) ? User::fromSession($data) : null;
     }
+
     public function login(User $user): string
     {
         if (PHP_SAPI !== 'cli' && session_status() === PHP_SESSION_ACTIVE) {
@@ -25,6 +26,7 @@ final class Session
         $this->store['csrf'] = bin2hex(random_bytes(32));
         return $this->store['csrf'];
     }
+
     public function logout(): void
     {
         $this->store = [];
@@ -34,6 +36,7 @@ final class Session
             session_destroy();
         }
     }
+
     public function csrfToken(): string
     {
         if (empty($this->store['csrf'])) {
@@ -41,6 +44,7 @@ final class Session
         }
         return (string) $this->store['csrf'];
     }
+
     public function isValidCsrf(string $token): bool
     {
         return $token !== '' && hash_equals((string) ($this->store['csrf'] ?? ''), $token);
