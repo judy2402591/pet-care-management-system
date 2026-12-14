@@ -1,4 +1,4 @@
-/** Page bootstrap: loads the session, renders the current page and wires it up. */
+
 (() => {
   "use strict";
   const PetCare = (window.PetCare = window.PetCare || {});
@@ -6,7 +6,6 @@
   const page = document.body.dataset.page || "home";
   const AUTH_PAGES = ["login", "register"];
 
-  /** Draws the current page into #app and attaches its event handlers. */
   PetCare.render = () => {
     const app = $("#app");
     if (!app || AUTH_PAGES.includes(page)) return;
