@@ -1,7 +1,4 @@
-/**
- * Data layer: talks to api.php and keeps the signed-in user and the cached
- * pets / appointments / records for the current page.
- */
+
 (() => {
   "use strict";
   const PetCare = (window.PetCare = window.PetCare || {});
@@ -12,7 +9,7 @@
     data: { pets: [], appointments: [], records: [] },
   };
 
-  /** GET when no body is given, otherwise POST with the CSRF token. */
+  
   async function api(action, body = null) {
     const options = { method: body === null ? "GET" : "POST", headers: { "Content-Type": "application/json" } };
     if (body !== null) {
