@@ -10,6 +10,8 @@ use PetCare\Core\Session;
 use PetCare\Models\User;
 use PetCare\Services\AuthService;
 
+
+
 final class AuthController extends Controller
 {
     public function __construct(private readonly AuthService $auth, private readonly Session $session)
