@@ -24,6 +24,7 @@ final class AuthController extends Controller
         return $this->startSession($user, 200);
     }
 
+
     public function register(Request $request): Response
     {
         $user = $this->auth->register($request->input());
