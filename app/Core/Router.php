@@ -9,10 +9,6 @@ use PetCare\Core\Exceptions\AuthorizationException;
 use PetCare\Core\Exceptions\HttpException;
 use Throwable;
 
-/**
- * Front controller for api.php. It maps `?action=` to a controller method and
- * enforces the HTTP verb, authentication, role and CSRF rules for that route.
- */
 final class Router
 {
     public const PUBLIC = 'public';   // anyone
