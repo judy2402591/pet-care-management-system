@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
-
 namespace PetCare\Services;
-
 use PetCare\Core\Exceptions\ConflictException;
 use PetCare\Core\Exceptions\ValidationException;
 use PetCare\Core\Validator;
