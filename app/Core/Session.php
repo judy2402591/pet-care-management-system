@@ -1,9 +1,14 @@
 <?php
 declare(strict_types=1);
+
 namespace PetCare\Core;
 
 use PetCare\Models\User;
 
+/**
+ * Thin wrapper around the PHP session. It works on an array reference so that
+ * unit tests can use a plain array instead of the real $_SESSION.
+ */
 final class Session
 {
     /** @param array<string,mixed> $store */
