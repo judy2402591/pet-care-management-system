@@ -6,13 +6,11 @@ use PetCare\Core\Exceptions\ValidationException;
 use PetCare\Core\Validator;
 use PetCare\Models\User;
 use PetCare\Repositories\UserRepository;
-
 final class AuthService
 {
     public function __construct(private readonly UserRepository $users)
     {
     }
-
     public function register(array $data): User
     {
         $name = Validator::requiredString($data['name'] ?? '', 'Name', 120, 2);
@@ -24,7 +22,6 @@ final class AuthService
         }
         return $this->users->create($name, $email, $password);
     }
-
     public function authenticate(array $data): User
     {
         $email = Validator::email($data['email'] ?? '');
