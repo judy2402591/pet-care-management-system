@@ -1,4 +1,9 @@
 <?php
+/**
+ * config.php
+ * Purpose: config component in the Pet Care Management System.
+ * Comments describe the main classes, methods, and important processing sections.
+ */
 declare(strict_types=1);
 
 // Local XAMPP configuration. Change these values if your MySQL credentials differ.

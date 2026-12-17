@@ -1,4 +1,9 @@
 <?php
+/**
+ * install.php
+ * Purpose: install component in the Pet Care Management System.
+ * Comments describe the main classes, methods, and important processing sections.
+ */
 declare(strict_types=1);
 
 /**
