@@ -53,6 +53,7 @@ final class ControllerFactory
             MessageController::class      => new MessageController(new MessageService(new MessageRepository($this->pdo), $users)),
             NotificationController::class => new NotificationController(new NotificationRepository($this->pdo)),
             ChatController::class         => new ChatController(new ChatbotService()),
+            FeedbackController::class     => new FeedbackController(new FeedbackService($this->pdo)),
             DashboardController::class    => new DashboardController(
                 new PetService($pets),
                 new AppointmentService($appointments, $pets),

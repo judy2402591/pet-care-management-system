@@ -94,23 +94,24 @@
       );
     });
 
-    $$("[data-cancel]").forEach((button) =>
-      button.addEventListener("click", () => mutate("appointments_cancel", { id: Number(button.dataset.cancel) }, "Request cancelled.")),
-    );
-
-    $$("[data-approve],[data-reject]").forEach((button) =>
-      button.addEventListener("click", () => {
-        const approve = button.hasAttribute("data-approve");
-        const id = Number(button.dataset.approve || button.dataset.reject);
-        mutate("appointments_review", { id, status: approve ? "Confirmed" : "Rejected" }, approve ? "Appointment confirmed." : "Appointment rejected.");
-      }),
-    );
-
+    const bindAppointmentActions = () => {
+      $$("[data-cancel]").forEach((button) =>
+        button.addEventListener("click", () => mutate("appointments_cancel", { id: Number(button.dataset.cancel) }, "Request cancelled.")),
+      );
+      $$("[data-approve],[data-reject]").forEach((button) =>
+        button.addEventListener("click", () => {
+          const approve = button.hasAttribute("data-approve");
+          const id = Number(button.dataset.approve || button.dataset.reject);
+          mutate("appointments_review", { id, status: approve ? "Confirmed" : "Rejected" }, approve ? "Appointment confirmed." : "Appointment rejected.");
+        }),
+      );
+    };
+    bindAppointmentActions();
     const filter = $("#appointmentFilter");
     filter?.addEventListener("change", () => {
       const rows = session.data.appointments.filter((a) => filter.value === "all" || a.status === filter.value);
       $("#appointmentTable").innerHTML = views.appointmentTable(rows, true);
-      bindAppointments();
+      bindAppointmentActions();
     });
   }
 

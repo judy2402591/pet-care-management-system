@@ -124,4 +124,23 @@ final class ApiFlowTest extends TestCase
         $call('logout', []);
         $this->assertSame(401, $call('pets_list')->status());
     }
+
+    public function testFeedbackSubmitAndAdminListThroughTheApi(): void
+    {
+        $owner = $this->client();
+        $admin = $this->client();
+        $this->assertSame(401, $owner('feedback_submit', ['rating' => 5, 'category' => 'Usability'])->status());
+
+        $owner('login', ['email' => 'owner@petcare.test', 'password' => 'Owner123!']);
+        $admin('login', ['email' => 'admin@petcare.test', 'password' => 'Admin123!']);
+
+        $created = $owner('feedback_submit', ['rating' => 5, 'category' => 'Usability', 'comment' => 'Great app']);
+        $this->assertSame(201, $created->status());
+        $this->assertSame(403, $owner('feedback_list')->status());
+
+        $list = $admin('feedback_list');
+        $this->assertSame(200, $list->status());
+        $this->assertSame(1, count($list->body()['feedback']));
+        $this->assertSame('Great app', $list->body()['feedback'][0]['comment']);
+    }
 }

@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const PetCare = (window.PetCare = window.PetCare || {});
-  const { $, $$, api, toast, session } = PetCare;
+  const { $, $$, api, esc, toast, session } = PetCare;
 
   /* ---------- dynamic menu (rendered by PHP, behaviour added here) ---------- */
 
@@ -110,10 +110,10 @@
     if (session.user.role === "admin") {
       const list = document.createElement("div"); list.className = "panel"; list.innerHTML = "<h2>Product owner feedback</h2><div id='feedbackAdminList'>Loading feedback…</div>";
       $("#app")?.appendChild(list);
-      api("feedback_list").then(({feedback}) => { $("#feedbackAdminList").innerHTML = feedback.length ? feedback.map(f => `<article class="message-item"><strong>${String(f.rating)}/5 · ${escText(f.category)} · ${escText(f.name)}</strong><p>${escText(f.comment || "No comment")}</p><small>${escText(f.created_at)}</small></article>`).join("") : "<p>No feedback submitted yet.</p>"; }).catch(() => { $("#feedbackAdminList").textContent = "Could not load feedback."; });
+      api("feedback_list").then(({feedback}) => { $("#feedbackAdminList").innerHTML = feedback.length ? feedback.map(f => `<article class="message-item"><strong>${String(f.rating)}/5 · ${esc(f.category)} · ${esc(f.name)}</strong><p>${esc(f.comment || "No comment")}</p><small>${esc(f.created_at)}</small></article>`).join("") : "<p>No feedback submitted yet.</p>"; }).catch(() => { $("#feedbackAdminList").textContent = "Could not load feedback."; });
     }
   }
-  function escText(value) { const el = document.createElement("span"); el.textContent = String(value ?? ""); return el.innerHTML; }
+
 
   /* ---------- reminders (created in MySQL by cron/send_reminders.php, polled here) ---------- */
 

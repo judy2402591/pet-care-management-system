@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace PetCare\Controllers;
-use PetCare\Core\Controllee;
+use PetCare\Core\Controller;
 use PetCare\Core\Request;
 use PetCare\Core\Response;
 use PetCare\Core\Session;
